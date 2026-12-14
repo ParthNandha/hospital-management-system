@@ -1,0 +1,17 @@
+{
+  "name": "hospital-management-system",
+  "private": true,
+  "description": "Multi-tenant Hospital Management System (React + Express + MySQL)",
+  "scripts": {
+    "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install",
+    "db:setup": "npm --prefix backend run setup",
+    "db:reset": "npm --prefix backend run db:reset",
+    "dev": "concurrently -k -n api,web -c red,cyan \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "start": "concurrently -k -n api,web -c red,cyan \"npm --prefix backend start\" \"npm --prefix frontend run dev\"",
+    "test:e2e": "npm --prefix backend run test:e2e",
+    "build": "npm --prefix frontend run build"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

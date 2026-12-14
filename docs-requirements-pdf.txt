@@ -1,0 +1,999 @@
+
+
+Appointment Booking & Management Workflow 
+• Patients can register through their own Patient Panel, while Staff can also 
+register/add patients to the hospital system and provide them with login access. 
+• Patients can book appointments directly from their Patient Panel, and Staff can also 
+book appointments on behalf of patients. 
+• Newly booked appointments will initially have a Pending status and will be 
+displayed in the Doctor Panel. 
+• Doctors can change a Pending appointment to Confirmed only within 4 hours from 
+the appointment booking time. 
+• If the Doctor does not confirm the appointment within the 4-hour confirmation 
+window, the appointment will automatically be marked as Cancelled, and the 
+patient will receive an email notification regarding the cancellation. 
+• When a Doctor confirms an appointment, the patient will receive an email 
+notification confirming the appointment. 
+• Patients will receive an automatic reminder email exactly 24 hours before their 
+scheduled appointment time. 
+• Patients can book appointments only for future dates and times. The system must 
+prevent booking appointments for any past date or time. 
+• Patients can reschedule their appointments only when the appointment status is 
+Pending or Confirmed. 
+• Appointment rescheduling will be allowed until 10 hours before the scheduled 
+appointment time. Rescheduling will not be permitted once the 10-hour window 
+has started. 
+• After an appointment is rescheduled, the system will update the appointment 
+schedule and send an email notification to the patient with the updated 
+appointment date and time. 
+• All appointment-related actions, including booking, confirmation, automatic 
+cancellation, and rescheduling, should maintain the correct status and trigger the 
+required email notifications. 
+1.  
+ 
+24-Hour Appointment Confirmation Email 
+a. Exactly 24 hours before the scheduled appointment time, the patient 
+should receive a confirmation email. 
+b. At this point, the appointment status must be Confirmed. 
+
+2. Cancellation & Rescheduling Notifications 
+a. Whenever an appointment is cancelled, the patient must receive a 
+cancellation email. 
+b. Whenever an appointment is rescheduled, the patient must receive a 
+rescheduling notification/email with the updated appointment details. 
+3. Automatic Cancellation for Unconfirmed Appointments 
+a. If the doctor does not confirm the appointment within the required 4-hour 
+confirmation window, the system should automatically cancel the 
+appointment. 
+b. Once automatically cancelled, a cancellation email/notification must be 
+sent to the patient. 
+4. Patient-Initiated Cancellation 
+a. Even if the appointment is already confirmed and the 24-hour confirmation 
+email has been sent, the patient should be able to cancel the appointment 
+up to 4 hours before the scheduled appointment time in case of an 
+emergency. 
+b. After the patient cancels the appointment, a cancellation confirmation 
+email/notification should be sent to the patient. 
+5. Doctor-Wise Appointment Visibility 
+a. If a patient books multiple appointments on the same date with different 
+doctors, each doctor should see only their own appointments on their 
+dashboard. 
+b. For example:  
+i. Patient A → Doctor A 
+ii. Patient A → Doctor B 
+iii. Doctor A should see only Patient A's appointment with Doctor A. 
+iv. Doctor B should see only Patient A's appointment with Doctor B. 
+6. Admin & Staff Appointment Visibility 
+a. Admin and Staff should have access to all hospital appointments. 
+b. They should be able to view appointments grouped/filtered by different 
+doctors and patients. 
+c. Example:  
+i. Patient A → Doctor D 
+ii. Patient A → Doctor A 
+iii. Patient B → Doctor A 
+d. Admin/Staff should be able to see all these appointments with the 
+respective doctor and patient details. 
+
+ 
+ 
+The appointment confirmation email should clearly mention all important appointment 
+details in a single paragraph. It should include the Appointment ID, Appointment Date, 
+Appointment Time, Doctor Name, Hospital Name, and Department Name. The email 
+should also inform the patient that they must arrive at least 30 minutes before the 
+scheduled appointment time to complete the required registration and check-in process. 
+For example, if the appointment is scheduled for 10:00 AM, the patient should be 
+instructed to arrive by 9:30 AM. 
+ 
+ 
+Please update the appointment email UI so that the appointment details are displayed in 
+a clear table/boxed format instead of plain text. The box should include Appointment ID, 
+Appointment Date, Appointment Time, Doctor Name, Hospital Name, and Department 
+Name. Also add a clear reminder below the table stating that the patient should arrive 30 
+minutes before the scheduled appointment time. Ensure the overall email design is 
+clean, professional, responsive, and easy to read on both desktop and mobile devices. 
+ 
+ 
+Implement the following appointment rules and validations: 
+• One Appointment per Time Slot: At a specific date and time, only one appointment 
+can be booked with the same doctor. If a patient has already booked that slot, 
+another patient cannot book the same doctor at the same time. If required, the 
+patient can request the appointment through the staff for further scheduling. 
+• Doctor-wise Availability: Each doctor should have an independent appointment 
+schedule. A doctor should not have multiple patients booked for the exact same 
+date and time. 
+• Patient Booking Validation: Before confirming an appointment, check the doctor, 
+appointment date, and time slot. If the slot is already booked, prevent the booking 
+and display an appropriate message. 
+• Staff Appointment Creation: Staff members should have permission to create 
+appointments on behalf of patients and schedule them directly with the appropriate 
+doctor. 
+• Staff Appointment Scheduling: Staff should be able to schedule patient 
+appointments based on the doctor's available date and time slots while preventing 
+duplicate bookings. 
+
+• Staff Rescheduling: Staff should be able to reschedule an existing appointment, 
+but rescheduling must be allowed only up to 4 hours before the scheduled 
+appointment date/time. Once the 4-hour window begins, rescheduling should be 
+disabled. 
+• Rescheduling Slot Validation: When rescheduling, the new date/time must also be 
+available for that doctor. The system must prevent moving an appointment to an 
+already occupied slot. 
+• Past Date/Time Validation: Patients and staff must not be allowed to create or 
+reschedule appointments for a date/time that has already passed. 
+• Appointment Status Validation: Only valid appointment statuses such as 
+Pending, Confirmed, Cancelled, Rescheduled, and Completed should be 
+accepted, with appropriate status transitions. 
+• Final Confirmation: Before confirming or rescheduling an appointment, validate 
+doctor availability, patient details, date/time, existing appointments, and the 
+applicable 4-hour restriction. 
+ 
+ 
+ Please make sure this functionality is completed by today, if possible. If it is 
+completed, I’ll assign you the next functionality tomorrow morning itself instead of 
+waiting until noon. 
+ 
+ 
+ 
+Ward & Bed Management 
+1. Ward Management 
+• Admin/authorized staff should be able to view and manage wards available within 
+their hospital. 
+• Wards must be organized department-wise. 
+• Hospital Admin should be able to create multiple wards under the departments 
+assigned to their hospital. 
+• Each ward should have a unique name/identifier within the hospital. 
+• Hospital Admin should be able to configure the number of beds required for each 
+ward based on hospital requirements. 
+
+• Wards and beds created by one hospital must not be visible or accessible to 
+another hospital. 
+• Proper hospital-level data isolation and validation must be implemented 
+throughout the module. 
+2. Department Master & Hospital Department Mapping 
+• Super Admin will manage the central Department Master. 
+• Super Admin can create and maintain multiple departments, such as:  
+o Cardiology 
+o Physiotherapy 
+o Neurology 
+o Orthopedics 
+o Pediatrics 
+o Gynecology 
+o Radiology 
+o Oncology 
+o Dermatology 
+o General Medicine 
+o General Surgery 
+o Pulmonology 
+o Urology 
+o Nephrology 
+o Gastroenterology 
+o ENT 
+o Ophthalmology 
+o Dentistry 
+o Psychiatry 
+o Emergency Medicine 
+• The Department Master can contain a large number of departments, for example, 
+50 or more. 
+• Hospital Admin should not create departments directly. Instead, they should 
+select required departments from the Super Admin's Department Master. 
+• Each hospital can select only the departments required for its own hospital. 
+
+Example 
+Hospital A may select: 
+• Cardiology 
+• Physiotherapy 
+• Neurology 
+Hospital B may select: 
+• Cardiology 
+• Zoology 
+• Orthopedics 
+Hospital A must only be able to manage wards and beds under its selected departments. 
+Hospital B must not have access to Hospital A's wards, beds, or department-specific 
+configuration. 
+3. Department-Wise Ward & Bed Management 
+• After selecting departments for a hospital, the Hospital Admin can create wards 
+under those departments. 
+• Each ward can contain multiple beds. 
+• Admin should be able to add beds according to the hospital's requirements. 
+• Beds must always be associated with:  
+o Hospital 
+o Department 
+o Ward 
+• Example:  
+o Hospital A  
+▪ Cardiology  
+• CCU Ward → 10 Beds 
+• General Cardiology Ward → 10 Beds 
+▪ Physiotherapy  
+• Physiotherapy Ward → 5 Beds 
+• Beds belonging to Hospital A must never appear in Hospital B's panel, even if both 
+hospitals have the same department. 
+
+4. Bed Status Management 
+Each bed should have one of the following statuses: 
+• Available – The bed can be assigned to an admitted patient. 
+• Occupied – The bed is currently assigned to a patient. 
+• Maintenance – The bed is temporarily unavailable and cannot be assigned. 
+The system should automatically update the bed status based on its usage. 
+  
+5. Maintenance Management 
+• Admin/authorized staff should be able to mark a bed as Maintenance when it is 
+unavailable for use. 
+• A bed under maintenance must not appear as an assignable bed. 
+• An occupied bed should not be moved to Maintenance without properly handling 
+the existing patient assignment. 
+• Once maintenance is completed, the bed can be changed back to Available. 
+6. Hospital-Level Data Isolation & Validation 
+Strict hospital-level validation must be implemented across the complete module. 
+For example: 
+Hospital A 
+• Departments: Cardiology, Physiotherapy 
+• Cardiology:  
+o Ward 1 → 10 beds 
+o Ward 2 → 10 beds 
+• Physiotherapy:  
+o Ward 1 → 5 beds 
+Hospital B 
+
+• Departments: Cardiology, Zoology 
+• Cardiology:  
+o Ward 1 → 15 beds 
+• Zoology:  
+o Ward 1 → 8 beds 
+Hospital B must never be able to view, edit, assign, delete, or access Hospital A's: 
+• Departments assigned to Hospital A 
+• Wards 
+• Beds 
+• Patient-bed assignments 
+• Occupancy records 
+• Maintenance records 
+Even when both hospitals use the same department, their wards, beds, and configurations 
+must remain completely isolated. 
+7. Required Validation & Business Rules 
+•  A department can only be selected from the Super Admin-managed Department 
+Master. 
+•  Hospital Admin can manage only departments assigned to their hospital. 
+•  A ward can only be created under a department assigned to that hospital. 
+•  A bed can only be created under a valid ward belonging to the same hospital. 
+•  Beds from another hospital must never be accessible through the UI or API. 
+•  Only Available beds can be assigned to patients. 
+•  Occupied beds cannot be assigned to another patient. 
+•  Maintenance beds cannot be assigned to patients. 
+•  Duplicate bed occupancy must be prevented at both application and database 
+levels. 
+•  Bed status must automatically update after assignment and discharge. 
+•  Occupancy timestamps must be recorded. 
+•  Bed assignment history should be maintained. 
+•  Hospital Admin must not be able to access or modify another hospital's 
+departments, wards, beds, or occupancy data. 
+
+•  All APIs must validate hospital ownership and authorization before performing any 
+operation. 
+•  The same department name used by multiple hospitals must still maintain 
+completely separate hospital-specific wards and beds. 
+•  Proper role-based access control must be implemented for Super Admin, Hospital 
+Admin, and authorized staff. 
+8. Overall Hierarchy 
+Super Admin → Department Master → Hospital Department Selection → Department → 
+Ward → Bed → Patient Assignment 
+This structure ensures that Super Admin controls the master departments, while each 
+Hospital Admin independently configures the departments, wards, and beds required by 
+their hospital without exposing any hospital-specific data to other hospitals. 
+ 
+ 
+ 
+Medicine Category & Inventory 
+Management 
+1. Medicine Category Management 
+• Super Admin/Admin should be able to create and manage medicine categories. 
+• Only Super Admin/Admin users should have permission to create, update, 
+activate, or deactivate medicine categories. 
+• Each medicine category should maintain the following details:  
+o Category Name 
+o Description 
+o Supplier Name 
+o Supplier Email 
+o Supplier Phone 
+o Supplier Address 
+o Status 
+• Generate and maintain a unique category record for each medicine category. 
+
+• Prevent duplicate medicine category names where applicable. 
+• Support activating and deactivating medicine categories. 
+• Inactive categories should not be available when adding new medicines. 
+• Maintain Created By, Updated By, Created At, and Updated At information for 
+audit purposes. 
+2. Medicine Management 
+• Admin should be able to manage medicines under the appropriate medicine 
+categories. 
+• Staff should be allowed to create and manage medicines only when their 
+designation is PHARMACIST. 
+• Staff members without the PHARMACIST designation must not be allowed to add, 
+update, or manage medicines. 
+• Each medicine must be linked to an active Medicine Category. 
+• The medicine management module should support the following details:  
+o Medicine Name 
+o Category 
+o Dosage 
+o Generic Name 
+o SKU Code 
+o Purchase Price 
+o Sale Price 
+o Discount per Medicine 
+o Expiry Date 
+o Available Quantity 
+o Minimum Stock Alert Quantity 
+o Status 
+• SKU Code should be unique for each medicine. 
+• Prevent medicines from being added without a valid active category. 
+• Prevent inactive medicine categories from being selected for new medicine 
+records. 
+• Support activating and deactivating medicines. 
+• Inactive medicines should not be available for prescription or other active 
+pharmacy operations. 
+• Maintain Created By, Updated By, Created At, and Updated At information for 
+audit purposes. 
+
+3. Medicine Stock & Availability 
+• Maintain the current available quantity for each medicine. 
+• Allow authorized Admin/Pharmacist users to manage medicine stock. 
+• Prevent prescription or dispensing of medicines when the available quantity is 
+insufficient. 
+• Maintain a minimum stock threshold for each medicine. 
+• Identify medicines that have reached or fallen below the configured Minimum 
+Stock Alert level. 
+• Expired medicines must not be available for prescription or dispensing. 
+• Medicine availability should be determined based on Status, Expiry Date, and 
+Available Quantity. 
+4. Role & Permission Control 
+• Super Admin/Admin 
+o Create and manage medicine categories. 
+o Create and manage medicines. 
+o Manage medicine status and inventory where authorized. 
+o View medicine category and inventory information. 
+• Staff with PHARMACIST Designation 
+o Add medicines under existing active categories. 
+o Update medicine information. 
+o Manage medicine stock where authorized. 
+o View medicine inventory and availability. 
+o Must not be allowed to create or modify medicine categories. 
+• Staff without PHARMACIST Designation 
+o Must not be allowed to create, update, or manage medicines. 
+o Must not be allowed to create or modify medicine categories. 
+5. Integration with Daily Prescription Management 
+• The Daily Prescription module should use medicines from the existing Medicine 
+Management module. 
+• Doctors should only be able to select medicines that are:  
+o Active. 
+o Linked to an active medicine category. 
+o Not expired. 
+
+o Available in sufficient quantity. 
+• Doctors should not be able to create new medicines or medicine categories from 
+the prescription module. 
+• Each prescription should reference the selected medicine record to maintain 
+proper inventory and prescription tracking. 
+ 
+ 
+ 
+1. Patient Admission Management 
+• Staff/Admin should be able to admit a patient when inpatient admission is required. 
+• Each admission must be linked to the appropriate Patient, Hospital, Doctor, 
+Department, and Admission Details. 
+• Generate and maintain a unique admission record for each patient. 
+• Track the patient's admission status throughout the hospital stay. 
+• Prevent invalid or duplicate active admissions for the same patient where 
+applicable. 
+• Maintain admission date, time, reason, and other relevant admission details. 
+2. In-Patient Daily Consultation Management 
+• Doctors should be able to view only patients admitted under their authorized 
+hospital workflow. 
+• Doctors should be able to create and maintain daily consultation/round records for 
+admitted patients. 
+• Support the following consultation types:  
+o Morning Round 
+o Evening Visit 
+o Emergency Review 
+o Specialist Review 
+o Other 
+• Record the following clinical information:  
+o Blood Pressure (BP) 
+o Temperature 
+o SpO2 
+o Heart Rate 
+
+o Visit Date/Time 
+o Clinical Description 
+o Patient Condition 
+• Patient condition should support the defined values:  
+o Stable 
+o Critical 
+o Improving 
+o Ready for Discharge 
+• Link each daily consultation to the appropriate Patient, Admission, Doctor, and 
+Hospital. 
+• Maintain a history of daily consultations throughout the patient's inpatient stay. 
+3. Daily Prescription Management 
+• Doctors should be able to prescribe medicines during an inpatient daily 
+consultation. 
+• Medicines should be selected from the existing medicine inventory. 
+• Each prescription should be linked to the corresponding Patient, Admission, 
+Doctor, and Daily Consultation. 
+• Configure the following prescription details:  
+o Medicine 
+o Frequency 
+o Duration 
+o Before Meal / After Meal 
+• Prevent inactive, unavailable, or invalid medicines from being prescribed. 
+• Validate required prescription details before saving. 
+• Maintain prescription history for the patient's inpatient treatment. 
+• Ensure daily prescriptions are correctly associated with the relevant consultation 
+record. 
+ 
+ 
+ 
+ 
+Changes – Daily Consultation Flow 
+
+1. When a patient books an appointment, the initial status will be Confirmed. Only the 
+Doctor can confirm the appointment; Staff and Admin cannot change it to 
+Confirmed. 
+2. The Daily Consultation flow should not include the Patient Admission flow. 
+Admission-related functionality should remain separate. 
+3. When the patient arrives at the hospital and is waiting outside/at reception, the 
+Receptionist (Staff with Receptionist designation) will change the appointment 
+status to In Waiting. 
+4. Once the scheduled appointment time is reached, the appointment status will 
+automatically/appropriately move to In Progress. 
+5. The Doctor will open the Appointment tab from their panel and start the patient's 
+consultation directly from their cabin. 
+6. During consultation, the Doctor will enter the required Daily Consultation details, 
+including:  
+a. Consultation details 
+b. Lab/Investigation reports 
+c. Medicines/prescriptions 
+d. Next follow-up date (next appointment) 
+7. Required consultation fields should be properly marked as mandatory wherever 
+applicable. 
+8. For all action buttons such as View, Edit, Delete, etc., use appropriate icons and 
+maintain consistent UI throughout the application. 
+9. For Appointment Status, use a dedicated status icon/dropdown. The dropdown 
+should display only the valid next statuses according to the current appointment 
+flow, rather than showing all statuses at once. 
+10. When the Doctor creates a follow-up appointment after consultation, the follow-up 
+entry must be stored in both the Follow-Up table and the Appointment table. 
+11. Since the follow-up is created by the Doctor after discussing it with the patient, the 
+newly created follow-up appointment should have Confirmed status by default. 
+12. The patient should still have access to the follow-up appointment and should be 
+allowed to Reschedule or Cancel the appointment when required. 
+13. The complete flow should maintain proper status transitions, role-based access, 
+database synchronization, and consistent UI across Doctor, Receptionist/Staff, 
+Admin, and Patient panels. 
+ 
+ 
+
+ 
+Please make the following updates to the Patient Appointment module: 
+1. Once an appointment status changes to In Progress, only Admit and Complete 
+options should be available. The Cancelled option should no longer be shown. 
+2. When the user clicks Complete, first open the Daily Consultation flow. The 
+consultation should include sections such as Clinical Details, Lab Reports, 
+Medicine/Prescription Details, Follow-up Details, etc. The appointment should 
+only be marked as Completed after the consultation is properly submitted. It 
+should not be possible to directly mark an appointment as completed without 
+completing the consultation. 
+3. All Clinical Details fields should be mandatory and must be filled before the 
+consultation can be completed. 
+4. After the appointment is confirmed, the current separate action buttons such as 
+Cancel and Reschedule should be removed. These actions should be available 
+through a single Action dropdown/menu instead of separate buttons. 
+5. Replace the existing Consultation and History buttons with appropriate, user-
+friendly icons and add tooltips so users can easily understand the purpose of each 
+action. 
+Please implement these changes across the frontend and backend wherever required 
+and ensure the complete appointment → consultation → completion flow works properly. 
+ 
+ 
+ 
+Laboratory / Investigation Management 
+Implement the complete laboratory investigation workflow using: 
+• tbl_master_lab_test 
+• tbl_hospital_lab_test 
+• tbl_lab_tests 
+• tbl_lab_reports 
+Flow 
+1. Super Admin creates/manages master laboratory tests. 
+
+2. Admin assigns available laboratory tests to a specific hospital. 
+3. Admin configures the hospital-specific price. 
+4. Doctor selects required laboratory tests during consultation. 
+5. Selected tests are linked to the patient's appointment. 
+6. Staff can view pending laboratory tests. 
+7. Staff uploads the laboratory report. 
+8. Report should be linked to the correct laboratory test. 
+9. Patient and Doctor should be able to view the uploaded report. 
+10. Payment status should be maintained for the laboratory test. 
+11. Inactive master/hospital tests should not be selectable. 
+Important validations 
+• Test must belong to an active master test. 
+• Test must be available for the selected hospital. 
+• Price must be valid. 
+• Prevent duplicate test entries for the same appointment where applicable. 
+• Report can only be uploaded against a valid laboratory test. 
+• Prevent duplicate reports because lab_test_id is unique. 
+• Validate report file type and size. 
+• Only authorized Staff should upload/update reports. 
+• Paid/unpaid status must remain synchronized with the applicable payment flow. 
+ 
+ 
+ 
+Pharmacy Prescription & Billing Flow 
+Use: 
+• tbl_prescription_items 
+• tbl_pharmacy_bills 
+• tbl_pharmacy_bill_items 
+• tbl_medicines 
+
+Flow 
+Doctor → Prescription → Pharmacy Staff → Medicine Validation → Billing → Dispensing 
+1. Doctor creates prescription. 
+2. Prescription contains one or more medicines. 
+3. Pharmacy Staff opens the prescription. 
+4. System validates each medicine:  
+a. Active 
+b. Category active 
+c. Not expired 
+d. Sufficient stock 
+5. Staff generates pharmacy bill. 
+6. Bill contains individual medicine items. 
+7. Calculate:  
+a. Quantity 
+b. Unit price 
+c. Subtotal 
+d. Total amount 
+8. Select payment mode:  
+a. CASH 
+b. UPI 
+c. CARD 
+9. Complete payment. 
+10. Deduct dispensed quantity from medicine inventory. 
+11. Update pharmacy billing information. 
+Important validations 
+• Cannot dispense inactive medicine. 
+• Cannot dispense expired medicine. 
+• Cannot dispense when quantity is insufficient. 
+• Quantity must be greater than 0. 
+• Medicine must belong to a valid category. 
+• Prevent duplicate medicine entries in the same bill where applicable. 
+• Unit price must come from the configured medicine price. 
+• Subtotal must be calculated server-side. 
+• Total amount must be calculated server-side. 
+
+• Do not allow negative quantity/price. 
+• Stock deduction should happen only after successful dispensing/payment 
+according to the defined flow. 
+• Prevent stock from becoming negative. 
+• Bill number must be unique. 
+• Prescription must exist before creating a pharmacy bill. 
+ 
+ 
+ 
+ 
+Updated Points: 
+1. Doctor: Can only prescribe/select existing medicines; cannot create or manage 
+medicines. 
+2. Medicine Management: Only Admin and Pharmacist Staff can add, edit, 
+activate/deactivate medicines, categories, prices, and stock. 
+3. Prescription: Creating a prescription should not automatically assign pharmacy 
+status, create a bill, or deduct stock. 
+4. Outside Pharmacy: If the patient buys medicine from an outside pharmacy, no 
+hospital pharmacy bill, invoice, or stock deduction should happen. 
+5. Hospital Pharmacy: If the patient purchases from the hospital pharmacy, the 
+Pharmacist validates -> creates bill -> processes payment -> dispenses -> deducts 
+stock -> marks bill Completed. 
+6. Validation: Check active medicine, active category, expiry, valid price, and 
+sufficient stock. 
+7. Billing: Unit price, subtotal, and total must be calculated server-side. Prevent 
+duplicate medicines and invalid/negative quantities. 
+8. Stock: Deduct stock only after successful payment/dispensing and never allow 
+negative stock or duplicate deduction. 
+9. Invoice: Generate and email/print the invoice only for medicines purchased from 
+the hospital pharmacy. 
+10. Status: Keep Prescription Status and Pharmacy Bill Status separate. Pharmacy bill 
+can be NOT_ARRIVED -> COMPLETED. 
+ 
+ 
+ 
+
+ 
+The system should provide automated email notifications to patients based on specific 
+appointment, consultation, and medicine-purchase events. Email notifications should be 
+triggered automatically by the relevant system events and status changes rather than 
+requiring manual email initiation. 
+1. Medicine Purchase Confirmation: When a patient purchases medicines from the 
+hospital’s Medicine Corner, an automated email should be sent confirming the 
+purchase, including relevant billing and medicine details. 
+2. Appointment Booking Confirmation: When a patient successfully books an 
+appointment, an automated confirmation email should be sent with the 
+appointment details, including the doctor, date, time, and appointment status. 
+3. Automatic Appointment Cancellation: If the doctor does not accept the 
+appointment within the defined time period (e.g., 4 hours), and the system 
+automatically cancels the appointment, a cancellation notification email should be 
+sent to the patient. 
+4. Appointment Rescheduling: When a patient reschedules a confirmed appointment, 
+an automated email should be sent with the updated appointment date, time, and 
+other relevant details. 
+5. Appointment Reminder: The system should automatically send a reminder email to 
+the patient 24 hours before the scheduled appointment, informing them of the 
+upcoming appointment date and time. 
+6. Appointment Completion: Once the appointment status is marked as Completed, 
+an automated confirmation email should be sent to the patient confirming that the 
+appointment has been successfully completed. 
+7. Follow-Up Notification: If the doctor marks that a follow-up is required during the 
+consultation, an automated email should be sent to the patient with the follow-up 
+appointment or required follow-up details. 
+8. Automated Triggering: All email notifications must be triggered automatically based 
+on the corresponding system events and status changes. The notification flow 
+should be reliable, consistent, and should not depend on manually sending emails. 
+ 
+ 
+ 
+Consultation Billing 
+
+Use: tbl_consultation_bills 
+Flow: 
+1. Patient books an appointment and selects the available payment option: UPI or 
+CASH. 
+2. Consultation billing should include only the doctor's consultation fee; medicine 
+charges and other charges must not be included. 
+3. If the patient selects UPI/GPay while booking the appointment, the consultation bill 
+is generated automatically with the payment status marked as COMPLETED after 
+successful payment. 
+4. The completed online consultation bill should be linked to the appointment and 
+made available to the patient in the Bill & Payment section. 
+5. If the patient selects CASH, the consultation bill is generated with PENDING 
+payment status. 
+6. Pending cash consultation bills should not be visible to the patient. They should be 
+visible only to authorized Hospital Admin, Doctor, and Receptionist users belonging 
+to that hospital. 
+7. On the scheduled appointment date, the Receptionist changes the appointment 
+status from CONFIRMED to IN_PROGRESS when the patient arrives for the 
+consultation/check-up. 
+8. After the consultation is completed, the patient pays the pending consultation fee 
+to the hospital receptionist when CASH was selected. 
+9. After receiving the cash payment, the Receptionist marks the consultation bill 
+payment status as COMPLETED. 
+10. Once the cash payment is completed, the consultation bill becomes visible to the 
+patient in the Bill & Payment section, similar to the Medicine Bill. 
+11. After successful payment completion, the system sends an email notification to the 
+patient informing them that their consultation bill has been generated/paid 
+successfully. 
+12. The consultation bill should contain the unique bill number, appointment 
+reference, patient details, doctor details, consultation fee, payment method, 
+payment status, bill date, and applicable hospital information. 
+13. Hospital Admin, Doctor, and Receptionist should be able to view relevant 
+consultation billing history for their hospital. 
+14. Patient should be able to view applicable completed consultation bills and 
+payment information from the Bill & Payment section. 
+
+Payment Methods 
+• CASH 
+• UPI / GPay 
+Payment Status 
+• PENDING – Applicable for cash payments until the patient pays at the hospital. 
+• COMPLETED – Applicable after successful UPI/GPay payment or after the 
+Receptionist confirms the cash payment. 
+Validations 
+• Appointment must exist before generating a consultation bill. 
+• Appointment must belong to the correct patient, doctor, and hospital. 
+• Consultation bill must be generated only for the applicable consultation 
+appointment. 
+• Only the doctor's consultation fee should be included in the consultation bill. 
+• Medicine charges must not be included in the consultation bill. 
+• Prevent multiple active consultation bills for the same appointment where 
+applicable. 
+• Consultation amount cannot be negative or zero where consultation charges are 
+mandatory. 
+• Bill number must be unique. 
+• UPI/GPay payment must be successfully completed before marking the bill as 
+COMPLETED. 
+• CASH payment must remain PENDING until the Receptionist receives and confirms 
+the payment. 
+• Patient must not see PENDING cash consultation bills. 
+• Pending cash bills should be visible only to authorized Hospital Admin, Doctor, and 
+Receptionist users of that hospital. 
+• Only authorized Hospital Admin/Receptionist users should be able to manage or 
+update consultation payment status according to their permissions. 
+• Doctor should be able to view the applicable consultation billing information but 
+should not arbitrarily modify payment status unless explicitly authorized. 
+• Completed consultation/payment records should not be arbitrarily deleted. 
+
+• Payment status changes must be properly validated and recorded. 
+• Bill and payment information must remain associated with the correct patient, 
+appointment, doctor, and hospital. 
+• Email notification should be triggered after successful consultation payment/bill 
+completion. 
+• Completed consultation bills should be displayed to the patient in the Bill & 
+Payment section, similar to the Medicine Bill. 
+ 
+ 
+ 
+Task Details: 
+• Connect doctor prescriptions with the pharmacy module. 
+• Fetch prescriptions dynamically from the backend. 
+• Display active prescriptions in the pharmacy listing. 
+• Display prescription details: 
+ Prescription number. 
+ Patient name and ID. 
+ Doctor name. 
+ Prescription date. 
+ Medicine name. 
+ Dosage and frequency. 
+ Duration and prescribed quantity. 
+• Implement search by prescription number and patient name. 
+• Implement filters by date and prescription status. 
+• Add prescription status handling: 
+ DRAFT. 
+ ACTIVE. 
+ PARTIALLY_DISPENSED. 
+ DISPENSED. 
+ CANCELLED. 
+• Connect prescription items with tbl_prescription_items. 
+• Validate prescription ID and patient relationship. 
+• Prevent pharmacy processing of cancelled or invalid prescriptions. 
+• Validate medicine existence and active status. 
+• Validate prescribed quantity is greater than zero. 
+
+• Validate medicine expiry date. 
+• Validate available stock before billing or dispensing. 
+• Display proper validation messages for expired or unavailable medicines. 
+• Implement required backend APIs and frontend integration. 
+Expected Deliverable 
+• Pharmacy prescription listing screen. 
+• Prescription detail screen. 
+• Prescription search and filters. 
+• Prescription validation APIs. 
+• Dynamic prescription data integration. 
+Testing: 
+• Verify active prescriptions display correctly. 
+• Verify invalid prescriptions are rejected. 
+• Verify cancelled prescriptions cannot be processed. 
+• Verify medicine details and quantities are accurate. 
+• Verify expired and unavailable medicines show proper validation. 
+ 
+ 
+ 
+Pharmacy Billing & Payment 
+Task Details 
+• Create pharmacy billing functionality using existing tables: 
+ tbl_pharmacy_bills. 
+ tbl_pharmacy_bill_items. 
+• Connect pharmacy bills with prescriptions and patients. 
+• Display selected prescription medicines in the billing screen. 
+• Allow pharmacy staff to verify billing quantities. 
+• Fetch medicine unit prices dynamically. 
+• Calculate medicine-wise line totals. 
+• Calculate grand total. 
+• Apply tax or discount only if supported by the project. 
+• Generate a unique bill number. 
+
+• Store bill date and time. 
+• Maintain bill status. 
+• Prevent duplicate billing for the same prescription where applicable. 
+• Implement payment methods: 
+ CASH 
+ UPI 
+ CARD 
+• Implement payment statuses: 
+ PENDING 
+ COMPLETED 
+ FAILED 
+ REFUNDED 
+• Store payment method and payment details. 
+• Add payment confirmation flow. 
+• Integrate a payment gateway for UPI/CARD only if required. 
+• Generate and display pharmacy bill receipt. 
+• Add bill view and print/download functionality if required. 
+• Implement backend APIs for billing and payment. 
+Expected Deliverable 
+• Pharmacy bill generation screen. 
+• Medicine-wise billing calculation. 
+• Grand total calculation. 
+• Payment method selection. 
+• Payment status management. 
+• Pharmacy bill view and receipt. 
+• Billing APIs and database integration. 
+Testing 
+• Verify quantity × unit price calculation. 
+• Verify grand total calculation. 
+• Verify duplicate bill prevention. 
+• Verify invalid quantities and prices are rejected. 
+• Verify CASH, UPI, and CARD payment flows as applicable. 
+• Verify failed and pending payment handling. 
+• Verify bill number uniqueness. 
+
+ 
+ 
+ 
+Appointment and Follow-Up Booking: Whenever an appointment or follow-up is booked, 
+only future dates should be available for selection. Past dates must not be accessible or 
+selectable. The booking system should allow appointments and follow-ups to be 
+scheduled only within the next 3 months from the current date; dates beyond this 3-month 
+period should not be available for booking. 
+ 
+ 
+ 
+ 
+Prescription & Medicine Bill – 12% GST 
+• Add 12% GST to every prescription/medicine bill when a patient purchases 
+medicines. 
+• GST should be calculated on the total medicine amount before adding the tax. 
+• The patient should pay the medicine subtotal + 12% GST as the final payable 
+amount. 
+• Apply the 12% GST to all medicines purchased through the 
+pharmacy/prescription billing flow, regardless of the individual medicine. 
+• Clearly display the Subtotal, GST (12%), GST Amount, and Final Total on the 
+medicine bill. 
+• Store the GST rate and calculated GST amount along with the bill details in the 
+database. 
+• Ensure the same GST calculation is reflected consistently in the frontend, backend, 
+and generated bill/invoice. 
+Example 1 – Single Medicine 
+Medicine: Paracetamol 
+Quantity: 2 
+Price per medicine: ₹100 
+Subtotal = 2 × ₹100 
+         = ₹200 
+ 
+GST = 12% of ₹200 
+
+    = ₹24 
+ 
+Final Amount = ₹200 + ₹24 
+             = ₹224 
+So, the patient pays ₹224. 
+Example 2 – Multiple Medicines 
+Medicine A = ₹200 
+Medicine B = ₹300 
+Medicine C = ₹500 
+ 
+Subtotal = ₹1,000 
+ 
+GST = 12% of ₹1,000 
+    = ₹120 
+ 
+Final Amount = ₹1,000 + ₹120 
+             = ₹1,120 
+So, the patient pays ₹1,120. 
+Calculation Formula 
+GST Amount = Subtotal × 12 / 100 
+ 
+Final Amount = Subtotal + GST Amount 
+Expected Bill Display 
+Medicine Subtotal     ₹1,000 
+GST (12%)               ₹120 
+---------------------------- 
+Total Payable          ₹1,120 
+You should test the calculation with single medicine, multiple medicines, different 
+quantities, and different total amounts and verify that the same 12% GST is correctly 
+reflected in the frontend, backend, database, and final bill. 
+
+ 
+ 
+ 
+Medicine Dispensing & Inventory Management 
+Next Task Details 
+• Implement pharmacy medicine dispensing workflow. 
+• Fetch medicine and inventory details dynamically. 
+• Verify prescription and bill before dispensing. 
+• Validate medicine expiry before final dispensing. 
+• Validate available stock. 
+• Prevent dispensing of unavailable medicines. 
+• Prevent dispensing of expired medicines. 
+• Prevent dispensing more quantity than available stock. 
+• Prevent duplicate dispensing. 
+• Add dispensing confirmation modal. 
+• Allow pharmacy staff to confirm medicine dispensing. 
+• Deduct actual dispensed quantity from inventory. 
+• Update prescription dispensing status. 
+• Update pharmacy bill status after dispensing. 
+• Maintain medicine stock movement history. 
+• Add inventory transaction records if required. 
+• Use database transactions for stock deduction. 
+• Roll back inventory updates if dispensing fails. 
+• Prevent negative inventory. 
+• Support partial dispensing if required by the project. 
+• Record pharmacy staff ID and dispensing timestamp. 
+Expected Deliverable 
+• Medicine dispensing screen. 
+• Stock availability validation. 
+• Dispensing confirmation flow. 
+• Inventory deduction functionality. 
+• Prescription and bill status updates. 
+• Dispensing APIs. 
+• Inventory transaction handling. 
+
+Testing 
+• Verify successful medicine dispensing. 
+• Verify stock deduction is accurate. 
+• Verify expired medicine dispensing is blocked. 
+• Verify insufficient stock validation. 
+• Verify negative inventory is prevented. 
+• Verify stock remains unchanged when dispensing fails. 
+• Verify duplicate dispensing is blocked. 
+• Verify transaction rollback on failure. 
+Task: Transaction History, UI & Testing 
+Task Details: 
+• Create pharmacy transaction history screen. 
+• Display completed pharmacy transactions. 
+• Display bill number and prescription number. 
+• Display patient and medicine details. 
+• Display quantity, unit price, and total amount. 
+• Display payment method and payment status. 
+• Display dispensing staff and transaction timestamp. 
+• Implement search by: 
+ Bill number. 
+ Patient name. 
+ Prescription number. 
+• Implement filters: 
+ Date range. 
+ Payment status. 
+ Dispensing status. 
+ Transaction status. 
+• Create pharmacy dashboard summary: 
+ Total prescriptions. 
+ Pending dispensing. 
+ Completed bills. 
+ Pending payments. 
+ Low-stock medicines, if required. 
+• Implement responsive UI for all pharmacy screens. 
+
+• Check desktop, tablet, and mobile layouts. 
+• Fix text-cutting and overflow issues. 
+• Add loading states and empty states. 
+• Add API error handling and notifications. 
+• Verify role-based access for pharmacy staff and admin. 
+• Perform end-to-end integration testing. 
+• Check intern task completion and pending issues. 
+• Share test results and implementation updates with the team. 
+• Resolve identified UI bugs and backend integration issues. 
+Expected Deliverable 
+• Pharmacy transaction history. 
+• Search and filter functionality. 
+• Pharmacy dashboard. 
+• Responsive UI. 
+• Integration testing report. 
+• Bug fixing and final validation. 
+• Test assessment results shared with the team. 
+Testing 
+• Verify transaction history displays accurate records. 
+• Verify search and filters work correctly. 
+• Verify unauthorized access is blocked. 
+• Verify responsive UI across screen sizes. 
+• Verify complete prescription → billing → payment → dispensing → inventory flow. 
+• Verify failed operations do not create incorrect records. 
+• Verify all pending bugs are tracked and resolved. 
+ 
+ 
+ 
+ 
+This should be handled through role-based access control: 
+
+• Pharmacist: Can view the complete medicine lifecycle for the hospital, including 
+medicine purchases, dispensing, refunds, stock updates, and related transaction 
+details. 
+• Hospital Admin: Can view and manage the complete medicine purchase, 
+dispensing, refund, inventory, and transaction history. 
+• Patient: Can view only their own medicine-related records, including medicines 
+prescribed, purchased/dispensed, refunded, quantities, billing details, and relevant 
+dates. 
+• Data Security: Patients must not be able to access medicine or transaction records 
+belonging to other patients. 
+• Backend Authorization: These restrictions should be enforced through backend 
+APIs as well as frontend visibility; hiding menu items alone should not be 
+considered sufficient. 
+• Audit/History: Purchase, dispense, and refund actions should maintain proper 
+transaction/history records so authorized staff can track the complete medicine 
+lifecycle. 
+ 
+ 
